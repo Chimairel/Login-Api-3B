@@ -33,4 +33,14 @@ const createUser = async (name, email, password) => {
   return user;
 };
 
-module.exports = { createUserTable, emailIfExists, createUser };
+// NEW: Find user by email (for login)
+const findUserByEmail = async (email) => {
+  const normalizedEmail = email.trim().toLowerCase();
+  const user = await db.query("SELECT * FROM user WHERE email = ? LIMIT 1", [
+    normalizedEmail,
+  ]);
+
+  return user[0];
+};
+
+module.exports = { createUserTable, emailIfExists, createUser, findUserByEmail };

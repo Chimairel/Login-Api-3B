@@ -1,8 +1,10 @@
 const express = require("express");
+const cookieParser = require("cookie-parser");
 const app = express();
 const { createUserTable } = require("./models/auth-models");
 
 app.use(express.json());
+app.use(cookieParser());
 
 createUserTable()
   .then(() => console.log("Table has been created"))
